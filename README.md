@@ -1,4 +1,15 @@
+<p align="center">
+  <img src="docs/media/banner.webp" width="100%" alt="Samjho banner: a small model that gets Hinglish">
+</p>
+
 # Samjho: a small LLM for Hinglish call intent (MLX LoRA on a Mac)
+
+<p>
+  <img src="https://img.shields.io/badge/Model-Qwen2.5_1.5B-6b3fa0?style=flat-square" alt="Model Qwen2.5 1.5B">
+  <img src="https://img.shields.io/badge/LoRA-4--bit,_MLX-b45309?style=flat-square" alt="LoRA 4-bit, MLX">
+  <img src="https://img.shields.io/badge/Runs_on-16_GB_Mac-111111?style=flat-square&logo=apple&logoColor=white" alt="Runs on 16 GB Mac">
+  <img src="https://img.shields.io/badge/Languages-English,_Hindi,_Hinglish-2b5a99?style=flat-square" alt="Languages English, Hindi, Hinglish">
+</p>
 
 Fine-tune a 1.5B model (4-bit LoRA, MLX) to turn a speech-to-text utterance in Hinglish / Hindi / English into
 `{"intent", "slots", "language"}`, then measure it against TF-IDF and the untrained small model on accuracy, speed and cost (100% free: local MLX models only, no paid API).
@@ -80,6 +91,8 @@ Every number is generated from `results/*/summary.json` (full table: [results/co
 | **Fine-tuned 1.5B, LoRA r=8 (adapter), v2** | 0.892 | 0.712 | 98.9% | 89.9% | 769 ms | 0.79 | 0.92 | 0.94 |
 | Same, fused into one 4-bit model (served) | 0.893 | 0.730 | 96.8% | 89.9% | 706 ms | 0.80 | 0.92 | 0.94 |
 | v1 adapter (338 train), for comparison | 0.891 | 0.763 | 99.3% | 95.7% | 937 ms | 0.81 | 0.91 | 0.95 |
+
+<img src="docs/media/results.png" width="100%" alt="Intent macro-F1 by language. Hindi: TF-IDF 0.83, few-shot 0.62, fine-tuned 0.79. Hinglish: 0.89, 0.81, 0.92. English: 0.87, 0.86, 0.94.">
 
 **Honest headline:** training on 570 examples instead of 338 did **not** improve the fine-tuned model. Intent macro-F1 is a tie
 (0.892 vs 0.891; one test example is about 0.4 points), while slot F1 fell from 0.763 to 0.712 and handoff recall from 95.7% to 89.9%.
