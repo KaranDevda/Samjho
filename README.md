@@ -15,6 +15,9 @@ Fine-tune a 1.5B model (4-bit LoRA, MLX) to turn a speech-to-text utterance in H
 `{"intent", "slots", "language"}`, then measure it against TF-IDF and the untrained small model on accuracy, speed and cost (100% free: local MLX models only, no paid API).
 Plan: [docs/SOP.md](docs/SOP.md). Label definitions: [docs/label_guide.md](docs/label_guide.md). Decisions: [docs/decisions.md](docs/decisions.md).
 
+**The problem:** callers in India mix Hindi and English in one sentence, and software needs an intent and details, not a
+transcript. Large models can do this at a cost per call. Samjho tests how far a small model, trained and run on a laptop, can go.
+
 **Try it:** [MLX model (v2)](https://huggingface.co/KaranDevda/samjho-1.5b) · [LoRA adapter](https://huggingface.co/KaranDevda/samjho-1.5b-lora) · [dataset](https://huggingface.co/datasets/KaranDevda/samjho-intents) · [in-browser demo](https://huggingface.co/spaces/KaranDevda/samjho) and [GGUF](https://huggingface.co/KaranDevda/samjho-1.5b-gguf) (still v1) · locally: `make serve PORT=8001`, then open http://127.0.0.1:8001 (chat) or http://127.0.0.1:8001/intent (classifier)
 
 ```
@@ -151,6 +154,25 @@ make test                  # unit tests (no MLX / API needed)
 ```
 
 Always run modules from the repo root: `uv run python -m src.<module>`. `make help` lists every target.
+
+## Configuration and API
+
+Settings are read from `.env`. None is needed to train or evaluate locally.
+
+| Variable | Purpose |
+|---|---|
+| `HF_TOKEN` | Publishing to Hugging Face |
+| `SAMJHO_MODEL`, `SAMJHO_ADAPTER` | Model and optional adapter to serve |
+| `TTS_PROVIDER` and the ElevenLabs or Cartesia keys | Optional voice in the chat page. Without them the browser's voice is used |
+
+`make serve PORT=8001` starts the server:
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/classify` | `{"text": "..."}` returns intent, slots, language, handoff, latency, attempts and whether the safe fallback was used |
+| POST | `/chat` | Chat reply |
+| POST | `/tts` | Speech for a text, when a voice provider is set |
+| GET | `/health` | Server check |
 
 ## Workflow (what to run, in order)
 
